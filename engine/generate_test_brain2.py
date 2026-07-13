@@ -1,0 +1,116 @@
+import sys
+from pathlib import Path
+
+FMA2 = Path("/Users/dsalamanca/vs_env/FableMultiAssets2")
+sys.path.insert(0, str(FMA2 / "research"))
+sys.path.insert(0, str(FMA2))
+
+import core
+
+lines = [
+    "//+------------------------------------------------------------------+",
+    "//|                                                   TestBrain2.mq5 |",
+    "//|                                   FableMultiAssets3 MQL5 Library |",
+    "//+------------------------------------------------------------------+",
+    "#property strict",
+    "#property script_show_inputs",
+    "",
+    "#include \"../Include/Fable/Brain2Stepper.mqh\"",
+    "",
+    "void OnStart() {",
+    "    Print(\"Starting Master Brain2 Parity Test...\");",
+    "    ",
+    "    int file_handle = FileOpen(\"master_inputs.csv\", FILE_READ | FILE_CSV | FILE_ANSI | FILE_COMMON, ',');",
+    "    if(file_handle == INVALID_HANDLE) {",
+    "        Print(\"Failed to open master_inputs.csv! Error: \", GetLastError());",
+    "        return;",
+    "    }",
+    "    ",
+    "    int out_handle = FileOpen(\"master_actual.csv\", FILE_WRITE | FILE_CSV | FILE_ANSI | FILE_COMMON, ',');",
+    "    if(out_handle == INVALID_HANDLE) {",
+    "        Print(\"Failed to open master_actual.csv for writing! Error: \", GetLastError());",
+    "        FileClose(file_handle);",
+    "        return;",
+    "    }",
+    "    ",
+    "    // Skip header",
+    "    while(!FileIsLineEnding(file_handle)) FileReadString(file_handle);",
+    "    ",
+    "    CBrain2Stepper* stepper = new CBrain2Stepper();",
+    "    ",
+    "    int lines = 0;",
+    f"    int num_symbols = {len(core.ALL)};",
+    "    string sym_names[];",
+    "    ArrayResize(sym_names, num_symbols);",
+]
+
+for i, sym in enumerate(core.ALL):
+    lines.append(f"    sym_names[{i}] = \"{sym}\";")
+
+lines.extend([
+    "    ",
+    "    double sym_closes[];",
+    "    ArrayResize(sym_closes, num_symbols);",
+    "    bool sym_has_bar[];",
+    "    ArrayResize(sym_has_bar, num_symbols);",
+    "    double sym_vols[];",
+    "    ArrayResize(sym_vols, num_symbols);",
+    "    double out_positions[];",
+    "    ArrayResize(out_positions, num_symbols);",
+    "    ",
+    "    // Write header for output",
+    "    FileWriteString(out_handle, \"timestamp\");",
+    "    for(int i = 0; i < num_symbols; i++) {",
+    "        FileWriteString(out_handle, \",\" + sym_names[i]);",
+    "    }",
+    "    FileWriteString(out_handle, \"\\n\");",
+    "    ",
+    "    while(!FileIsEnding(file_handle)) {",
+    "        string ts_str = FileReadString(file_handle);",
+    "        if(ts_str == \"\") break;",
+    "        ",
+    "        long ts = StringToInteger(ts_str);",
+    "        datetime t = (datetime)ts;",
+    "        ",
+    "        for(int i = 0; i < num_symbols; i++) {",
+    "            string c_str = FileReadString(file_handle);",
+    "            string h_str = FileReadString(file_handle);",
+    "            string v_str = FileReadString(file_handle);",
+    "            ",
+    "            if (c_str == \"nan\") {",
+    "                sym_closes[i] = 0.0;",
+    "            } else {",
+    "                sym_closes[i] = StringToDouble(c_str);",
+    "            }",
+    "            sym_has_bar[i] = (StringToInteger(h_str) == 1);",
+    "            ",
+    "            if (v_str == \"nan\") {",
+    "                sym_vols[i] = EMPTY_VALUE;",
+    "            } else {",
+    "                sym_vols[i] = StringToDouble(v_str);",
+    "            }",
+    "        }",
+    "        ",
+    "        stepper.StepHour(t, num_symbols, sym_names, sym_closes, sym_has_bar, sym_vols, out_positions);",
+    "        ",
+    "        FileWriteString(out_handle, IntegerToString(ts));",
+    "        for(int i = 0; i < num_symbols; i++) {",
+    "            FileWriteString(out_handle, \",\" + DoubleToString(out_positions[i], 8));",
+    "        }",
+    "        FileWriteString(out_handle, \"\\n\");",
+    "        ",
+    "        lines++;",
+    "        if (lines % 10000 == 0) Print(\"Processed \", lines, \" lines...\");",
+    "    }",
+    "    ",
+    "    FileClose(file_handle);",
+    "    FileClose(out_handle);",
+    "    delete stepper;",
+    "    ",
+    "    Print(\"Processed \", lines, \" lines. Exported actuals to: master_actual.csv\");",
+    "}"
+])
+
+with open("mt5/Scripts/TestBrain2.mq5", "w") as f:
+    f.write("\n".join(lines) + "\n")
+print("Generated mt5/Scripts/TestBrain2.mq5")
