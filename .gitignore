@@ -1,0 +1,19 @@
+# Python cache and byte-code
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Data files, logs and caches
+*.parquet
+*.csv
+*.xlsx
+*.log
+research/fwd_cache_1m/
+research/fwd_cache_1h/
+research/outputs/

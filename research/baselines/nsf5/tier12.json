@@ -1,0 +1,336 @@
+{
+ "meta": {
+  "study": "V7.0 validation battery Tier 1 + Tier 2 on BAND_SYM_25 book",
+  "book": "V6's 7 sleeves with BAND_SYM_25 daily re-split (share>0.25 OR <W/1.75, 5d min-gap, k=2.5 harvest inert) REPLACING calendar-quarterly",
+  "sleeves": [
+   "BOOK_XAU",
+   "S5_JPY",
+   "S1_ETH",
+   "ZC_EG",
+   "BOOK_USTEC",
+   "S6_OPEXUSD",
+   "BTC_REP"
+  ],
+  "engine": "READ-ONLY gbandrebal/sim.run_generic = v51_bandharvest._run_window (reproduces H8 T6 byte-for-byte)",
+  "deployed_config": "run_generic(sl, [LO,HI], up=0.25, down=W7/1.75, kmult=2.5)",
+  "window": [
+   "2020-01-01",
+   "2026-01-01"
+  ],
+  "mid": "2023-01-01",
+  "init": 10000.0,
+  "goal": {
+   "cagr": 0.5,
+   "maxdd": 0.3
+  },
+  "deterministic": "RNG only in v6_oos max-Sharpe Dirichlet (seed=7, as V6)",
+  "script": "/Users/dsalamanca/vs_env/NewStrategyFable5/mt5/reconcile/v7val/tier12.py",
+  "generated": "2026-07-09T10:22:26.032822",
+  "runtime_min": 8.78
+ },
+ "T1": {
+  "headline": {
+   "cagr_bd": 0.8972225987059659,
+   "mdd_bd": 0.15703857637905272,
+   "mdd_tick": 0.1944487798599307,
+   "sharpe_bd": 2.5804700390982496,
+   "final_eq": 532229.8433634703,
+   "n_triggers": 31,
+   "n_band": 31,
+   "n_harvest": 0,
+   "h1": {
+    "cagr_bd": 0.8327648978033342,
+    "mdd_bd": 0.15703857637905272,
+    "n_bdays": 781
+   },
+   "h2": {
+    "cagr_bd": 0.9637738662168851,
+    "mdd_bd": 0.11826389632854417,
+    "n_bdays": 783
+   }
+  },
+  "anchor": {
+   "cagr_bd": 0.8972225987059659,
+   "mdd_bd": 0.15703857637905272,
+   "mdd_tick": 0.1944487798599307,
+   "sharpe_bd": 2.5804700390982496,
+   "final_eq": 532229.8433634703,
+   "n_band": 31
+  },
+  "reproduction": {
+   "cagr_match": true,
+   "bd_dd_match": true,
+   "tick_dd_match": true,
+   "sharpe_match": true,
+   "final_match": true,
+   "n_band_match": true,
+   "byte_for_byte": true
+  },
+  "headline_gate": true,
+  "per_sleeve_note": "sleeves + params identical to V6; band rule changes only the capital re-split cadence, not which sleeves trade -> per-sleeve attribution unchanged vs docs/V6_VALIDATION.md (BOOK_XAU 43% / USTEC 20% / S5_JPY 10% / S1_ETH 9% / BTC 7% / ZC_EG 8% / S6 4%; every sleeve PF>1.2). CONFIRMED, not recomputed.",
+  "no_keystone": {
+   "results": {
+    "BOOK_XAU": {
+     "cagr_bd": 0.7065934273382113,
+     "mdd_bd": 0.157137900009648,
+     "mdd_tick": 0.2192677980269253,
+     "sharpe_bd": 2.1648214519902633,
+     "final_eq": 275854.62359830004,
+     "n_triggers": 25,
+     "n_band": 25,
+     "n_harvest": 0,
+     "up": 0.25,
+     "down": 0.09523809523809523,
+     "dcagr_pp": -19.06,
+     "keeps_goal": true
+    },
+    "S5_JPY": {
+     "cagr_bd": 0.7584059477798848,
+     "mdd_bd": 0.15763189458183968,
+     "mdd_tick": 0.22736039893506377,
+     "sharpe_bd": 2.215509942515643,
+     "final_eq": 332119.9816815013,
+     "n_triggers": 27,
+     "n_band": 27,
+     "n_harvest": 0,
+     "up": 0.25,
+     "down": 0.09523809523809523,
+     "dcagr_pp": -13.88,
+     "keeps_goal": true
+    },
+    "S1_ETH": {
+     "cagr_bd": 0.793317108864001,
+     "mdd_bd": 0.17917966715426326,
+     "mdd_tick": 0.2154643752583253,
+     "sharpe_bd": 2.311566731794074,
+     "final_eq": 375218.71388922964,
+     "n_triggers": 35,
+     "n_band": 35,
+     "n_harvest": 0,
+     "up": 0.25,
+     "down": 0.09523809523809523,
+     "dcagr_pp": -10.39,
+     "keeps_goal": true
+    },
+    "ZC_EG": {
+     "cagr_bd": 0.7635092614908126,
+     "mdd_bd": 0.21995617001049106,
+     "mdd_tick": 0.2484910163958055,
+     "sharpe_bd": 2.1439188333385353,
+     "final_eq": 338147.6090307835,
+     "n_triggers": 32,
+     "n_band": 32,
+     "n_harvest": 0,
+     "up": 0.25,
+     "down": 0.09523809523809523,
+     "dcagr_pp": -13.37,
+     "keeps_goal": true
+    },
+    "BOOK_USTEC": {
+     "cagr_bd": 0.7374794684828676,
+     "mdd_bd": 0.18134531250499553,
+     "mdd_tick": 0.21160838749792488,
+     "sharpe_bd": 2.2514942097552906,
+     "final_eq": 308336.773573609,
+     "n_triggers": 29,
+     "n_band": 29,
+     "n_harvest": 0,
+     "up": 0.25,
+     "down": 0.09523809523809523,
+     "dcagr_pp": -15.97,
+     "keeps_goal": true
+    },
+    "S6_OPEXUSD": {
+     "cagr_bd": 0.9311572122078087,
+     "mdd_bd": 0.1656785019874305,
+     "mdd_tick": 0.22232096834638804,
+     "sharpe_bd": 2.3494314422371176,
+     "final_eq": 594133.4766464601,
+     "n_triggers": 37,
+     "n_band": 37,
+     "n_harvest": 0,
+     "up": 0.25,
+     "down": 0.09523809523809523,
+     "dcagr_pp": 3.39,
+     "keeps_goal": true
+    },
+    "BTC_REP": {
+     "cagr_bd": 0.8586099839860966,
+     "mdd_bd": 0.17534788556971603,
+     "mdd_tick": 0.21397564455474705,
+     "sharpe_bd": 2.4015785944025394,
+     "final_eq": 468464.16947516333,
+     "n_triggers": 38,
+     "n_band": 38,
+     "n_harvest": 0,
+     "up": 0.25,
+     "down": 0.09523809523809523,
+     "dcagr_pp": -3.86,
+     "keeps_goal": true
+    }
+   },
+   "no_keystone_pass": true,
+   "cagr_range": [
+    0.7065934273382113,
+    0.9311572122078087
+   ],
+   "bd_dd_range": [
+    0.157137900009648,
+    0.21995617001049106
+   ],
+   "tick_dd_range": [
+    0.21160838749792488,
+    0.2484910163958055
+   ],
+   "worst_cagr_sleeve": "BOOK_XAU",
+   "worst_tickdd_sleeve": "ZC_EG"
+  }
+ },
+ "T2": {
+  "walk_forward": {
+   "per_year": {
+    "2020": {
+     "cagr": 1.1138078602286456,
+     "maxdd": 0.1069359559102212,
+     "sharpe": 3.165451232300759,
+     "ret": 1.1646368550056634,
+     "n_bdays": 260
+    },
+    "2021": {
+     "cagr": 0.9356869012339539,
+     "maxdd": 0.14214076759357352,
+     "sharpe": 2.3687292015889847,
+     "ret": 0.9818885212672712,
+     "n_bdays": 261
+    },
+    "2022": {
+     "cagr": 0.5042789995495562,
+     "maxdd": 0.15703857637905294,
+     "sharpe": 1.7663729039727813,
+     "ret": 0.5239048995533708,
+     "n_bdays": 260
+    },
+    "2023": {
+     "cagr": 0.8384281225963728,
+     "maxdd": 0.11290240274729502,
+     "sharpe": 2.600510764480044,
+     "ret": 0.874311572901002,
+     "n_bdays": 260
+    },
+    "2024": {
+     "cagr": 0.8870986762843207,
+     "maxdd": 0.11826389632854428,
+     "sharpe": 2.60601985395955,
+     "ret": 0.9352578624062098,
+     "n_bdays": 262
+    },
+    "2025": {
+     "cagr": 1.1826780696406027,
+     "maxdd": 0.08955112108614727,
+     "sharpe": 3.031446194650343,
+     "ret": 1.2443803585836997,
+     "n_bdays": 261
+    }
+   },
+   "all_years_positive": true,
+   "worst_year": 2022,
+   "worst_year_ret": 0.5239048995533708,
+   "worst_year_cagr": 0.5042789995495562,
+   "year_cagr_min": 0.5042789995495562,
+   "year_cagr_max": 1.1826780696406027,
+   "full_sample_cagr": 0.8972225987059659,
+   "max_year_dd": 0.15703857637905294,
+   "cagr_consistent": true,
+   "max_year_dd_below_full": true
+  },
+  "weight_scheme_1N": {
+   "mean_sharpe_eq": 2.317330719064595,
+   "mean_sharpe_maxsharpe": 1.8906094910734612,
+   "mean_sharpe_minvar": 2.34332357065264,
+   "minvar_dispersion_pp": 0.0,
+   "per_test_year": {
+    "2021": {
+     "eq": 1.5981341921789762,
+     "ms": 1.2049933754510547,
+     "mv": 1.7280984501192012
+    },
+    "2022": {
+     "eq": 1.5108648985846724,
+     "ms": 0.9780011904119681,
+     "mv": 1.5108648985846727
+    },
+    "2023": {
+     "eq": 2.8637316146666607,
+     "ms": 1.9935992917911831,
+     "mv": 2.8637316146666607
+    },
+    "2024": {
+     "eq": 2.4284452940162917,
+     "ms": 2.2590475157485588,
+     "mv": 2.428445294016292
+    },
+    "2025": {
+     "eq": 3.1854775958763724,
+     "ms": 3.0174060819645407,
+     "mv": 3.1854775958763724
+    }
+   },
+   "onen_optimal": true,
+   "delta_eq_minus_ms": 0.4267
+  },
+  "cited_robustness": {
+   "cpcv": {
+    "n_folds": 15,
+    "n_blocks": 6,
+    "k": 2,
+    "embargo_bd": 5,
+    "median_cagr": 0.8589609638772719,
+    "median_dd": 0.14214076759357352,
+    "min_cagr": 0.6365128107665492,
+    "max_cagr": 1.1254386824344023,
+    "frac_clear": 1.0,
+    "pct_folds_positive": 1.0,
+    "median_clears": true
+   },
+   "oos_halves": {
+    "dev_2020_22": {
+     "cagr": 0.8327648978033342,
+     "dd": 0.15703857637905272,
+     "positive": true
+    },
+    "hold_2023_25": {
+     "cagr": 0.9637738662168851,
+     "dd": 0.11826389632854417,
+     "positive": true
+    },
+    "both_positive": true
+   },
+   "plateau": {
+    "up_sweep_cagr": {
+     "0.20": 0.8198,
+     "0.22": 0.7951,
+     "0.25": 0.8972,
+     "0.28": 0.9065,
+     "0.30": 0.9149
+    },
+    "peak": 0.9149,
+    "min": 0.7951,
+    "ratio_min_over_peak": 0.869,
+    "plateau_holds": true
+   },
+   "source": "mt5/reconcile/gbandrebal/robustness.json"
+  }
+ },
+ "gates": {
+  "T1_headline_CAGR>50_DD<30": true,
+  "T1_byte_reproduction": true,
+  "T1_no_keystone": true,
+  "T2_walkforward_every_year_positive": true,
+  "T2_walkforward_cagr_consistent": true,
+  "T2_1N_optimal_OOS": true,
+  "T2_cpcv_cited_>=90pct_and_median_clears": true,
+  "T2_oos_halves_cited_both_positive": true,
+  "T2_plateau_cited_holds": true
+ },
+ "tier12_pass": true
+}

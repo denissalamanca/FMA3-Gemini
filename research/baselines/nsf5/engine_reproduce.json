@@ -1,0 +1,273 @@
+{
+ "partial": false,
+ "meta": {
+  "study": "G-BANDREBAL engine adjudication (T1 reproduce + T2 decisive)",
+  "engine": "v51_bandharvest._run_window via sim.run_generic (READ-ONLY)",
+  "book": "V6 sleeves book('BTC_REP','USTEC'), R=8, IC 2020-25",
+  "sleeves": [
+   "BOOK_XAU",
+   "S5_JPY",
+   "S1_ETH",
+   "ZC_EG",
+   "BOOK_USTEC",
+   "S6_OPEXUSD",
+   "BTC_REP"
+  ],
+  "incumbent": "quarterly_harvest = shipped V6 (calendar-quarterly + harvest k=2.5)",
+  "note_harvest_only": "harvest_only (no calendar) is NOT V6; V6 includes quarterly calendar",
+  "runtime_min": 4.62,
+  "generated": "2026-07-09T00:44:11.764856"
+ },
+ "results": {
+  "shipped_v6": {
+   "cagr_bd": 0.8034234147813846,
+   "mdd_bd": 0.17308409099452637,
+   "sharpe_bd": 2.350456474290375,
+   "final_eq": 388536.46295506135,
+   "mdd_tick": 0.20740761025158694,
+   "n_bdays": 1564,
+   "h1": {
+    "cagr_bd": 0.6996283832512409,
+    "mdd_bd": 0.17308409099452637,
+    "n_bdays": 781
+   },
+   "h2": {
+    "cagr_bd": 0.9161135873326423,
+    "mdd_bd": 0.1225162846998692,
+    "n_bdays": 783
+   },
+   "n_harvest_triggers": 3
+  },
+  "quarterly_harvest": {
+   "cagr_bd": 0.8034234147813846,
+   "mdd_bd": 0.17308409099452637,
+   "sharpe_bd": 2.350456474290375,
+   "final_eq": 388536.46295506135,
+   "mdd_tick": 0.20740761025158694,
+   "n_bdays": 1564,
+   "h1": {
+    "cagr_bd": 0.6996283832512409,
+    "mdd_bd": 0.17308409099452637,
+    "n_bdays": 781
+   },
+   "h2": {
+    "cagr_bd": 0.9161135873326423,
+    "mdd_bd": 0.1225162846998692,
+    "n_bdays": 783
+   },
+   "n_triggers": 3,
+   "n_band": 0,
+   "n_harvest": 3
+  },
+  "harvest_band_sym": {
+   "cagr_bd": 0.8972225987059659,
+   "mdd_bd": 0.15703857637905272,
+   "sharpe_bd": 2.5804700390982496,
+   "final_eq": 532229.8433634703,
+   "mdd_tick": 0.1944487798599307,
+   "n_bdays": 1564,
+   "h1": {
+    "cagr_bd": 0.8327648978033342,
+    "mdd_bd": 0.15703857637905272,
+    "n_bdays": 781
+   },
+   "h2": {
+    "cagr_bd": 0.9637738662168851,
+    "mdd_bd": 0.11826389632854417,
+    "n_bdays": 783
+   },
+   "n_triggers": 31,
+   "n_band": 31,
+   "n_harvest": 0
+  },
+  "harvest_band_up": {
+   "cagr_bd": 0.8743483345801244,
+   "mdd_bd": 0.17139882724024302,
+   "sharpe_bd": 2.518790608093924,
+   "final_eq": 493633.09845107375,
+   "mdd_tick": 0.20761379850407868,
+   "n_bdays": 1564,
+   "h1": {
+    "cagr_bd": 0.8066216880301977,
+    "mdd_bd": 0.17139882724024302,
+    "n_bdays": 781
+   },
+   "h2": {
+    "cagr_bd": 0.9444311259944111,
+    "mdd_bd": 0.11805944565619408,
+    "n_bdays": 783
+   },
+   "n_triggers": 18,
+   "n_band": 16,
+   "n_harvest": 2
+  },
+  "harvest_only": {
+   "cagr_bd": 0.8060393720437098,
+   "mdd_bd": 0.18664861937611632,
+   "sharpe_bd": 2.3542619093278883,
+   "final_eq": 392047.54583250865,
+   "mdd_tick": 0.22185398843109605,
+   "n_bdays": 1564,
+   "h1": {
+    "cagr_bd": 0.7320419789649639,
+    "mdd_bd": 0.18664861937611632,
+    "n_bdays": 781
+   },
+   "h2": {
+    "cagr_bd": 0.8829969030752651,
+    "mdd_bd": 0.15937119556639412,
+    "n_bdays": 783
+   },
+   "n_triggers": 11,
+   "n_band": 0,
+   "n_harvest": 11
+  },
+  "quarterly": {
+   "cagr_bd": 0.7990505223877062,
+   "mdd_bd": 0.1728665367250064,
+   "sharpe_bd": 2.3269777743139963,
+   "final_eq": 382726.1645722809,
+   "mdd_tick": 0.207066023511995,
+   "n_bdays": 1564,
+   "h1": {
+    "cagr_bd": 0.6995792580948028,
+    "mdd_bd": 0.1728665367250064,
+    "n_bdays": 781
+   },
+   "h2": {
+    "cagr_bd": 0.9068996263850102,
+    "mdd_bd": 0.12251811358343734,
+    "n_bdays": 783
+   },
+   "n_triggers": 0,
+   "n_band": 0,
+   "n_harvest": 0
+  },
+  "BAND_SYM_25": {
+   "cagr_bd": 0.8972225987059659,
+   "mdd_bd": 0.15703857637905272,
+   "sharpe_bd": 2.5804700390982496,
+   "final_eq": 532229.8433634703,
+   "mdd_tick": 0.1944487798599307,
+   "n_bdays": 1564,
+   "h1": {
+    "cagr_bd": 0.8327648978033342,
+    "mdd_bd": 0.15703857637905272,
+    "n_bdays": 781
+   },
+   "h2": {
+    "cagr_bd": 0.9637738662168851,
+    "mdd_bd": 0.11826389632854417,
+    "n_bdays": 783
+   },
+   "n_triggers": 31,
+   "n_band": 31,
+   "n_harvest": 0
+  },
+  "BAND_UP_25": {
+   "cagr_bd": 0.88327977069523,
+   "mdd_bd": 0.16670656295343778,
+   "sharpe_bd": 2.5382492475040976,
+   "final_eq": 508414.0081368411,
+   "mdd_tick": 0.1975423038051718,
+   "n_bdays": 1564,
+   "h1": {
+    "cagr_bd": 0.8170178458898374,
+    "mdd_bd": 0.16670656295343778,
+    "n_bdays": 781
+   },
+   "h2": {
+    "cagr_bd": 0.9517795200889678,
+    "mdd_bd": 0.11861752238858958,
+    "n_bdays": 783
+   },
+   "n_triggers": 18,
+   "n_band": 18,
+   "n_harvest": 0
+  },
+  "none": {
+   "cagr_bd": 0.5354510057340938,
+   "mdd_bd": 0.2491728260104914,
+   "sharpe_bd": 1.4732420916235838,
+   "final_eq": 143167.82345469852,
+   "mdd_tick": 0.3373445822412019,
+   "n_bdays": 1564,
+   "h1": {
+    "cagr_bd": 0.5035345458425229,
+    "mdd_bd": 0.2491728260104914,
+    "n_bdays": 781
+   },
+   "h2": {
+    "cagr_bd": 0.5679608468317789,
+    "mdd_bd": 0.23480397368560502,
+    "n_bdays": 783
+   },
+   "n_triggers": 0,
+   "n_band": 0,
+   "n_harvest": 0
+  }
+ },
+ "T1_eval_vs_quarterly": {
+  "BAND_UP_25": {
+   "delta_cagr_pp": 8.42,
+   "delta_dd_pp": 0.62,
+   "h1_dcagr_pp": 11.74,
+   "h2_dcagr_pp": 4.49,
+   "n_triggers": 18,
+   "t6_ntrig": 18,
+   "cagr_vs_t6_pp": -0.01
+  },
+  "BAND_SYM_25": {
+   "delta_cagr_pp": 9.82,
+   "delta_dd_pp": 1.58,
+   "h1_dcagr_pp": 13.32,
+   "h2_dcagr_pp": 5.69,
+   "n_triggers": 31,
+   "t6_ntrig": 31,
+   "cagr_vs_t6_pp": 0.04
+  }
+ },
+ "reproduced_t6": true,
+ "T1_gains_pp": {
+  "SYM_25": 9.82,
+  "UP_25": 8.42
+ },
+ "T2_eval": {
+  "harvest_band_up": {
+   "vs_V6_quarterly_harvest": {
+    "delta_cagr_pp": 7.09,
+    "delta_dd_pp": 0.17,
+    "delta_tickdd_pp": -0.02,
+    "h1_dcagr_pp": 10.7,
+    "h2_dcagr_pp": 2.83,
+    "dd_not_worse": true
+   },
+   "vs_harvest_only": {
+    "delta_cagr_pp": 6.83,
+    "delta_dd_pp": 1.52
+   }
+  },
+  "harvest_band_sym": {
+   "vs_V6_quarterly_harvest": {
+    "delta_cagr_pp": 9.38,
+    "delta_dd_pp": 1.6,
+    "delta_tickdd_pp": 1.3,
+    "h1_dcagr_pp": 13.31,
+    "h2_dcagr_pp": 4.77,
+    "dd_not_worse": true
+   },
+   "vs_harvest_only": {
+    "delta_cagr_pp": 9.12,
+    "delta_dd_pp": 2.96
+   }
+  }
+ },
+ "decisive": {
+  "incumbent": "quarterly_harvest (V6)",
+  "gain_under_k25_pp_sym": 9.38,
+  "gain_under_k25_pp_up": 7.09,
+  "headline_gain_pp": 9.38,
+  "dd_not_worse": true,
+  "verdict": "band_still_wins"
+ }
+}
