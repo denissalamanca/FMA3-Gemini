@@ -1,3 +1,5 @@
+#ifndef FABLE_MAGXAU_MQH
+#define FABLE_MAGXAU_MQH
 //+------------------------------------------------------------------+
 //|                                                       MagXau.mqh |
 //|                                   FableMultiAssets3 MQL5 Library |
@@ -24,7 +26,7 @@ private:
     double m_current_pos;
     
     double m_last_close;
-    bool m_last_day_valid;
+    long m_last_date_seconds;
     
 public:
     CMagXauSymStepper() {
@@ -43,8 +45,8 @@ public:
         m_scheduled_time = 0;
         m_current_pos = 0.0;
         m_last_close = EMPTY_VALUE;
-        m_last_day_valid = false;
-    }
+        m_last_date_seconds = 0;
+        }
     
     ~CMagXauSymStepper() {
         delete m_daily_closes;
@@ -53,8 +55,7 @@ public:
     double StepHour(long t_seconds, double current_close, bool day_valid, bool is_new_day) {
         
         if (is_new_day) {
-            if (m_last_day_valid) {
-                if (IsValid(m_last_close)) {
+            if (IsValid(m_last_close)) {
                     m_daily_closes.Append(m_last_close);
                 }
                 
@@ -121,7 +122,6 @@ public:
                     }
                 } else {
                     m_scheduled_pos = 0.0;
-                }
             }
             
             long today_00_00 = t_seconds - (t_seconds % 86400);
@@ -133,10 +133,9 @@ public:
             }
         }
         
-        if (is_new_day) {
-            m_last_day_valid = day_valid;
-        } else {
-            m_last_day_valid = m_last_day_valid || day_valid;
+        long current_date = t_seconds - (t_seconds % 86400);
+        if (m_last_date_seconds == 0 || current_date > m_last_date_seconds) {
+            m_last_date_seconds = current_date;
         }
         
         if (IsValid(current_close)) {
@@ -151,3 +150,4 @@ public:
         return m_current_pos;
     }
 };
+#endif

@@ -1,3 +1,5 @@
+#ifndef FABLE_CRISIS_MQH
+#define FABLE_CRISIS_MQH
 //+------------------------------------------------------------------+
 //|                                                       Crisis.mqh |
 //|                                   FableMultiAssets3 MQL5 Library |
@@ -416,3 +418,4 @@ public:
         for (int i = 0; i < 4; i++) out_pos[i] = m_current_pos[i];
     }
 };
+#endif

@@ -1,3 +1,5 @@
+#ifndef FABLE_CRYPTOSMART_MQH
+#define FABLE_CRYPTOSMART_MQH
 //+------------------------------------------------------------------+
 //|                                                  CryptoSmart.mqh |
 //|                                   FableMultiAssets3 MQL5 Library |
@@ -26,9 +28,9 @@ private:
     
     int m_last_len;
     double m_last_close;
-    
-    bool m_last_day_valid;
-    
+    long m_last_date;
+
+public:
     CCryptoSmartSymStepper() {
         m_L_MOM = 28;
         m_Z_LONG = 0.75;
@@ -47,8 +49,7 @@ private:
         m_current_pos = 0.0;
         m_last_len = 0;
         m_last_close = EMPTY_VALUE;
-        m_last_day_valid = false;
-    }
+        }
     
     ~CCryptoSmartSymStepper() {
         delete m_daily_closes;
@@ -64,14 +65,16 @@ private:
     double StepHour(long t_seconds, double current_close, bool day_valid, bool is_new_day) {
         
         bool did_append = false;
-        if (is_new_day) {
-            if (m_last_day_valid && IsValid(m_last_close)) {
+        long current_date = t_seconds - (t_seconds % 86400);
+        if (m_last_date > 0 && current_date > m_last_date) {
+            if (IsValid(m_last_close)) {
                 OnDayClose(m_last_close);
                 did_append = true;
             }
-            m_last_day_valid = day_valid;
-        } else {
-            m_last_day_valid = m_last_day_valid || day_valid;
+        }
+        
+        if (m_last_date == 0 || current_date > m_last_date) {
+            m_last_date = current_date;
         }
         
         if (did_append) {
@@ -181,3 +184,4 @@ private:
         return m_current_pos;
     }
 };
+#endif

@@ -1,3 +1,5 @@
+#ifndef FABLE_SEASONAL_MQH
+#define FABLE_SEASONAL_MQH
 //+------------------------------------------------------------------+
 //|                                                     Seasonal.mqh |
 //|                                   FableMultiAssets3 MQL5 Library |
@@ -67,3 +69,4 @@ public:
         return 0.0;
     }
 };
+#endif

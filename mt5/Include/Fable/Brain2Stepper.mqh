@@ -1,3 +1,5 @@
+#ifndef FABLE_BRAIN2STEPPER_MQH
+#define FABLE_BRAIN2STEPPER_MQH
 //+------------------------------------------------------------------+
 //|                                                 Brain2Stepper.mqh |
 //|                                   FableMultiAssets3 MQL5 Library |
@@ -440,3 +442,4 @@ public:
         }
     }
 };
+#endif

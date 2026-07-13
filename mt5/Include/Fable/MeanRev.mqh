@@ -1,3 +1,5 @@
+#ifndef FABLE_MEANREV_MQH
+#define FABLE_MEANREV_MQH
 //+------------------------------------------------------------------+
 //|                                                      MeanRev.mqh |
 //|                                   FableMultiAssets3 MQL5 Library |
@@ -26,7 +28,6 @@ private:
     
     long m_last_date;
     double m_last_close;
-    bool m_last_day_valid;
     double m_last_vol;
 
 public:
@@ -49,7 +50,6 @@ public:
         
         m_last_date = 0;
         m_last_close = EMPTY_VALUE;
-        m_last_day_valid = false;
         m_last_vol = EMPTY_VALUE;
     }
     
@@ -62,7 +62,7 @@ public:
         long current_date = t_seconds - (t_seconds % 86400);
 
         if (m_last_date != 0 && current_date > m_last_date) {
-            if (m_last_day_valid && IsValid(m_last_close)) {
+            if (IsValid(m_last_close)) {
                 m_daily_closes.Append(m_last_close);
 
                 if (m_daily_closes.Size() == m_L) {
@@ -121,10 +121,9 @@ public:
                 }
             }
             m_last_date = current_date;
-            m_last_day_valid = day_valid;
         } else {
             if (m_last_date == 0) m_last_date = current_date;
-            m_last_day_valid = m_last_day_valid || day_valid;
+            
         }
 
         if (IsValid(current_vol)) m_last_vol = current_vol;
@@ -161,7 +160,6 @@ private:
     
     long m_last_date;
     double m_last_close;
-    bool m_last_day_valid;
     double m_last_vol;
 
 public:
@@ -186,7 +184,6 @@ public:
         
         m_last_date = 0;
         m_last_close = EMPTY_VALUE;
-        m_last_day_valid = false;
         m_last_vol = EMPTY_VALUE;
     }
     
@@ -198,7 +195,7 @@ public:
         long current_date = t_seconds - (t_seconds % 86400);
 
         if (m_last_date != 0 && current_date > m_last_date) {
-            if (m_last_day_valid && IsValid(m_last_close)) {
+            if (IsValid(m_last_close)) {
                 m_daily_closes.Append(m_last_close);
 
                 bool above = false;
@@ -272,10 +269,10 @@ public:
                 }
             }
             m_last_date = current_date;
-            m_last_day_valid = day_valid;
         } else {
             if (m_last_date == 0) m_last_date = current_date;
-            m_last_day_valid = m_last_day_valid || day_valid;
+        }
+            
         if (IsValid(current_vol)) m_last_vol = current_vol;
         if (IsValid(close)) m_last_close = close;
 
@@ -287,3 +284,4 @@ public:
         return m_current_pos;
     }
 };
+#endif

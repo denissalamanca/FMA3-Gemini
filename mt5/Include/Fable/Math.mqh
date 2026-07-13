@@ -1,3 +1,5 @@
+#ifndef FABLE_MATH_MQH
+#define FABLE_MATH_MQH
 //+------------------------------------------------------------------+
 //|                                                         Math.mqh |
 //|                                   FableMultiAssets3 MQL5 Library |
@@ -184,3 +186,4 @@ public:
         return m_data[actual_idx];
     }
 };
+#endif

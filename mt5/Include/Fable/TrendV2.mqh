@@ -1,3 +1,5 @@
+#ifndef FABLE_TRENDV2_MQH
+#define FABLE_TRENDV2_MQH
 //+------------------------------------------------------------------+
 //|                                                      TrendV2.mqh |
 //|                                   FableMultiAssets3 MQL5 Library |
@@ -66,8 +68,7 @@ public:
         
         m_last_date_seconds = 0;
         m_last_close = EMPTY_VALUE;
-        m_last_day_valid = false;
-    }
+        }
     
     ~CTrendV2SymStepper() {
         delete m_daily_closes;
@@ -81,16 +82,12 @@ public:
     double StepHour(long t_seconds, double current_close, bool day_valid, bool is_new_day) {
         bool did_append = false;
         
-        if (is_new_day) {
-            if (m_last_date_seconds > 0) {
-                if (m_last_day_valid && IsValid(m_last_close)) {
-                    OnDayClose(m_last_close);
-                    did_append = true;
-                }
+        long current_date = t_seconds - (t_seconds % 86400);
+        if (m_last_date_seconds > 0 && current_date > m_last_date_seconds) {
+            if (IsValid(m_last_close)) {
+                OnDayClose(m_last_close);
+                did_append = true;
             }
-            m_last_day_valid = day_valid;
-        } else {
-            m_last_day_valid = m_last_day_valid || day_valid;
         }
         
         if (did_append) {
@@ -224,3 +221,4 @@ public:
         return m_current_pos;
     }
 };
+#endif

@@ -1,3 +1,5 @@
+#ifndef FABLE_INTRADAY_MQH
+#define FABLE_INTRADAY_MQH
 //+------------------------------------------------------------------+
 //|                                                     Intraday.mqh |
 //|                                   FableMultiAssets3 MQL5 Library |
@@ -144,3 +146,4 @@ public:
         return m_current_pos;
     }
 };
+#endif

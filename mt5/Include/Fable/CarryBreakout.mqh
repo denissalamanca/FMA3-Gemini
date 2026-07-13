@@ -1,3 +1,5 @@
+#ifndef FABLE_CARRYBREAKOUT_MQH
+#define FABLE_CARRYBREAKOUT_MQH
 //+------------------------------------------------------------------+
 //|                                                CarryBreakout.mqh |
 //|                                   FableMultiAssets3 MQL5 Library |
@@ -213,3 +215,4 @@ public:
         return m_current_pos;
     }
 };
+#endif
