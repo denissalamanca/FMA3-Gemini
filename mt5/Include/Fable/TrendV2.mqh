@@ -66,7 +66,6 @@ public:
         
         m_last_date_seconds = 0;
         m_last_close = EMPTY_VALUE;
-        m_last_day_valid = false;
     }
     
     ~CTrendV2SymStepper() {
@@ -79,18 +78,18 @@ public:
     }
     
     double StepHour(long t_seconds, double current_close, bool day_valid, bool is_new_day) {
+        long current_date = t_seconds - (t_seconds % 86400);
+
         bool did_append = false;
-        
-        if (is_new_day) {
-            if (m_last_date_seconds > 0) {
-                if (m_last_day_valid && IsValid(m_last_close)) {
-                    OnDayClose(m_last_close);
-                    did_append = true;
-                }
+        if (m_last_date_seconds > 0 && current_date > m_last_date_seconds) {
+            if (IsValid(m_last_close)) {
+                OnDayClose(m_last_close);
+                did_append = true;
             }
-            m_last_day_valid = day_valid;
-        } else {
-            m_last_day_valid = m_last_day_valid || day_valid;
+        }
+        
+        if (m_last_date_seconds == 0 || current_date > m_last_date_seconds) {
+            m_last_date_seconds = current_date;
         }
         
         if (did_append) {

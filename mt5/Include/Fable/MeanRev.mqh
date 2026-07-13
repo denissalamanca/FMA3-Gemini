@@ -62,7 +62,7 @@ public:
         long current_date = t_seconds - (t_seconds % 86400);
 
         if (m_last_date != 0 && current_date > m_last_date) {
-            if (m_last_day_valid && IsValid(m_last_close)) {
+            if (IsValid(m_last_close)) {
                 m_daily_closes.Append(m_last_close);
 
                 if (m_daily_closes.Size() == m_L) {
@@ -121,10 +121,8 @@ public:
                 }
             }
             m_last_date = current_date;
-            m_last_day_valid = day_valid;
         } else {
             if (m_last_date == 0) m_last_date = current_date;
-            m_last_day_valid = m_last_day_valid || day_valid;
         }
 
         if (IsValid(current_vol)) m_last_vol = current_vol;
@@ -198,7 +196,7 @@ public:
         long current_date = t_seconds - (t_seconds % 86400);
 
         if (m_last_date != 0 && current_date > m_last_date) {
-            if (m_last_day_valid && IsValid(m_last_close)) {
+            if (IsValid(m_last_close)) {
                 m_daily_closes.Append(m_last_close);
 
                 bool above = false;

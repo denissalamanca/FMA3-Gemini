@@ -26,8 +26,7 @@ private:
     
     int m_last_len;
     double m_last_close;
-    
-    bool m_last_day_valid;
+    long m_last_date;
     
     CCryptoSmartSymStepper() {
         m_L_MOM = 28;
@@ -47,7 +46,7 @@ private:
         m_current_pos = 0.0;
         m_last_len = 0;
         m_last_close = EMPTY_VALUE;
-        m_last_day_valid = false;
+        m_last_date = 0;
     }
     
     ~CCryptoSmartSymStepper() {
@@ -63,16 +62,16 @@ private:
     // Call this at the close of every hour
     double StepHour(long t_seconds, double current_close, bool day_valid, bool is_new_day) {
         
+        long current_date = t_seconds - (t_seconds % 86400);
         bool did_append = false;
-        if (is_new_day) {
-            if (m_last_day_valid && IsValid(m_last_close)) {
+
+        if (m_last_date != 0 && current_date > m_last_date) {
+            if (IsValid(m_last_close)) {
                 OnDayClose(m_last_close);
                 did_append = true;
             }
-            m_last_day_valid = day_valid;
-        } else {
-            m_last_day_valid = m_last_day_valid || day_valid;
         }
+        m_last_date = current_date;
         
         if (did_append) {
             m_last_len = m_daily_closes.Size();
