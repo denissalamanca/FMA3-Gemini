@@ -73,7 +73,9 @@ void OnStart() {
     double sym_closes[];
     ArrayResize(sym_closes, num_symbols);
     bool sym_has_bar[];
+    bool sym_day_valid[];
     ArrayResize(sym_has_bar, num_symbols);
+    ArrayResize(sym_day_valid, num_symbols);
     double sym_vols[];
     ArrayResize(sym_vols, num_symbols);
     double out_positions[];
@@ -97,13 +99,15 @@ void OnStart() {
             string c_str = FileReadString(file_handle);
             string h_str = FileReadString(file_handle);
             string v_str = FileReadString(file_handle);
+            string d_str = FileReadString(file_handle);
             
             if (c_str == "nan") {
-                sym_closes[i] = 0.0;
+                sym_closes[i] = EMPTY_VALUE;
             } else {
                 sym_closes[i] = StringToDouble(c_str);
             }
             sym_has_bar[i] = (StringToInteger(h_str) == 1);
+            sym_day_valid[i] = (StringToInteger(d_str) == 1);
             
             if (v_str == "nan") {
                 sym_vols[i] = EMPTY_VALUE;
@@ -112,7 +116,7 @@ void OnStart() {
             }
         }
         
-        stepper.StepHour(t, num_symbols, sym_names, sym_closes, sym_has_bar, sym_vols, out_positions);
+        stepper.StepHour(t, num_symbols, sym_names, sym_closes, sym_has_bar, sym_day_valid, sym_vols, out_positions);
         
         FileWriteString(out_handle, IntegerToString(ts));
         for(int i = 0; i < num_symbols; i++) {

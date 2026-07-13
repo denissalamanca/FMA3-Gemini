@@ -186,4 +186,5 @@ public:
         return m_data[actual_idx];
     }
 };
+
 #endif

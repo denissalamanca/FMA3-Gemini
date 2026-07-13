@@ -146,4 +146,5 @@ public:
         return m_current_pos;
     }
 };
+
 #endif

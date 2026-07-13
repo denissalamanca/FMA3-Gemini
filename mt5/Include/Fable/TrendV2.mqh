@@ -30,6 +30,7 @@ private:
     double m_held_target;
     
     long m_last_date_seconds;
+    bool m_last_day_valid;
     double m_last_close;
     
     double Sign(double x) {
@@ -68,7 +69,8 @@ public:
         
         m_last_date_seconds = 0;
         m_last_close = EMPTY_VALUE;
-        }
+        m_last_day_valid = false;
+    }
     
     ~CTrendV2SymStepper() {
         delete m_daily_closes;
@@ -79,15 +81,20 @@ public:
         m_daily_closes.Append(close);
     }
     
-    double StepHour(long t_seconds, double current_close, bool day_valid, bool is_new_day) {
+    double StepHour(long t_seconds, double current_close, bool day_valid, bool is_new_day_arg) {
+        long current_date = t_seconds - (t_seconds % 86400);
+        bool is_new_day = (m_last_date_seconds > 0 && current_date > m_last_date_seconds);
+
         bool did_append = false;
         
-        long current_date = t_seconds - (t_seconds % 86400);
-        if (m_last_date_seconds > 0 && current_date > m_last_date_seconds) {
-            if (IsValid(m_last_close)) {
+        if (is_new_day) {
+            if (m_last_day_valid && IsValid(m_last_close)) {
                 OnDayClose(m_last_close);
                 did_append = true;
             }
+            m_last_day_valid = day_valid;
+        } else {
+            m_last_day_valid = m_last_day_valid || day_valid;
         }
         
         if (did_append) {
@@ -221,4 +228,5 @@ public:
         return m_current_pos;
     }
 };
+
 #endif

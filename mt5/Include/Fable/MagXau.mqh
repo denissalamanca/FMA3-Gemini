@@ -25,8 +25,9 @@ private:
     long m_scheduled_time;
     double m_current_pos;
     
-    double m_last_close;
     long m_last_date_seconds;
+    double m_last_close;
+    bool m_last_day_valid;
     
 public:
     CMagXauSymStepper() {
@@ -44,18 +45,23 @@ public:
         m_scheduled_pos = 0.0;
         m_scheduled_time = 0;
         m_current_pos = 0.0;
-        m_last_close = EMPTY_VALUE;
         m_last_date_seconds = 0;
-        }
+        m_last_close = EMPTY_VALUE;
+        m_last_day_valid = false;
+    }
     
     ~CMagXauSymStepper() {
         delete m_daily_closes;
     }
     
-    double StepHour(long t_seconds, double current_close, bool day_valid, bool is_new_day) {
+    double StepHour(long t_seconds, double current_close, bool day_valid, bool is_new_day_arg) {
+        long current_date = t_seconds - (t_seconds % 86400);
+        bool is_new_day = (m_last_date_seconds > 0 && current_date > m_last_date_seconds);
+
         
         if (is_new_day) {
-            if (IsValid(m_last_close)) {
+            if (m_last_day_valid) {
+                if (IsValid(m_last_close)) {
                     m_daily_closes.Append(m_last_close);
                 }
                 
@@ -92,7 +98,7 @@ public:
                             long trunc = (long)MathFloor(val);
                             if (trunc % 2 != 0) {
                                 rounded = (double)(trunc + 1);
-                            } else {
+                                } else {
                                 rounded = (double)trunc;
                             }
                             if (val < 0) {
@@ -122,6 +128,7 @@ public:
                     }
                 } else {
                     m_scheduled_pos = 0.0;
+                }
             }
             
             long today_00_00 = t_seconds - (t_seconds % 86400);
@@ -133,11 +140,13 @@ public:
             }
         }
         
-        long current_date = t_seconds - (t_seconds % 86400);
-        if (m_last_date_seconds == 0 || current_date > m_last_date_seconds) {
-            m_last_date_seconds = current_date;
+        if (is_new_day) {
+            m_last_day_valid = day_valid;
+        } else {
+            m_last_day_valid = m_last_day_valid || day_valid;
         }
         
+        m_last_date_seconds = current_date;
         if (IsValid(current_close)) {
             m_last_close = current_close;
         }
@@ -150,4 +159,5 @@ public:
         return m_current_pos;
     }
 };
+
 #endif

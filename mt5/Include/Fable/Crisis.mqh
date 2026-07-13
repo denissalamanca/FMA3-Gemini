@@ -418,4 +418,5 @@ public:
         for (int i = 0; i < 4; i++) out_pos[i] = m_current_pos[i];
     }
 };
+
 #endif

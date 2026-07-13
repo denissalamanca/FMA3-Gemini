@@ -268,7 +268,7 @@ public:
     // Accepts current timestamp, total number of symbols, an array of symbol names, their current close prices, and day validity.
     // Since not all sleeves trade all symbols, we map them efficiently.
     // Note: in a real EA, we would track ALL ticks here, but we'll assume we're stepping hourly for this backtest parity.
-    void StepHour(datetime t, int num_symbols, string &sym_names[], double &sym_closes[], bool &sym_has_bar[], double &sym_vols[], double &out_positions[]) {
+    void StepHour(datetime t, int num_symbols, string &sym_names[], double &sym_closes[], bool &sym_has_bar[], bool &sym_day_valid[], double &sym_vols[], double &out_positions[]) {
         // Initialize outputs to 0
         for (int i = 0; i < num_symbols; i++) {
             out_positions[i] = 0.0;
@@ -364,7 +364,7 @@ public:
             if (idx >= 0) {
                 double c = sym_closes[idx];
                 bool has_bar = sym_has_bar[idx];
-                double pos = m_TrendV2_steppers[i].StepHour((long)t, c, has_bar, false);
+                double pos = m_TrendV2_steppers[i].StepHour((long)t, c, sym_day_valid[idx], false);
                 out_positions[idx] += pos * 0.42000000000000004;
             }
         }
@@ -379,7 +379,7 @@ public:
             if (idx >= 0) {
                 double c = sym_closes[idx];
                 bool has_bar = sym_has_bar[idx];
-                double pos = m_MagXau_steppers[i].StepHour((long)t, c, has_bar, false);
+                double pos = m_MagXau_steppers[i].StepHour((long)t, c, sym_day_valid[idx], false);
                 out_positions[idx] += pos * 0.5;
             }
         }
@@ -442,4 +442,5 @@ public:
         }
     }
 };
+
 #endif

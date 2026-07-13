@@ -28,8 +28,10 @@ private:
     
     int m_last_len;
     double m_last_close;
+    
     long m_last_date;
-
+    bool m_last_day_valid;
+    
 public:
     CCryptoSmartSymStepper() {
         m_L_MOM = 28;
@@ -49,7 +51,8 @@ public:
         m_current_pos = 0.0;
         m_last_len = 0;
         m_last_close = EMPTY_VALUE;
-        }
+        m_last_date = 0;
+    }
     
     ~CCryptoSmartSymStepper() {
         delete m_daily_closes;
@@ -184,4 +187,5 @@ public:
         return m_current_pos;
     }
 };
+
 #endif
