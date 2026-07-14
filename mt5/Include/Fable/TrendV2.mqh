@@ -81,7 +81,8 @@ public:
         m_daily_closes.Append(close);
     }
     
-    double StepHour(long t_seconds, double current_close, bool day_valid, bool is_new_day_arg) {
+    double StepHour(long t_seconds, double current_close, bool has_bar, bool day_valid, bool is_new_day_arg) {
+        if (!has_bar) return m_scheduled_pos;
         long current_date = t_seconds - (t_seconds % 86400);
         bool is_new_day = (m_last_date_seconds > 0 && current_date > m_last_date_seconds);
 

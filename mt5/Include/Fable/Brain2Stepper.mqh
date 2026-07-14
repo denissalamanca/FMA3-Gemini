@@ -350,7 +350,7 @@ public:
                 double c = sym_closes[idx];
                 bool has_bar = sym_has_bar[idx];
                 double pos = m_CarryBreakout_steppers[i].StepHour((long)t, c, has_bar);
-                out_positions[idx] += pos * 0.45999999999999996;
+                out_positions[idx] += pos * 0.9430000000000001; // W_BK (2.05) * weight (0.046) * scale (10.0)
             }
         }
 
@@ -364,7 +364,7 @@ public:
             if (idx >= 0) {
                 double c = sym_closes[idx];
                 bool has_bar = sym_has_bar[idx];
-                double pos = m_TrendV2_steppers[i].StepHour((long)t, c, sym_day_valid[idx], false);
+                double pos = m_TrendV2_steppers[i].StepHour((long)t, c, sym_has_bar[idx], sym_day_valid[idx], false);
                 out_positions[idx] += pos * 0.42000000000000004;
             }
         }
